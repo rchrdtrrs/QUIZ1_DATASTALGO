@@ -92,12 +92,12 @@ Clone the repository:
 
 Bash
 
-git clone <repository-url>
+git clone [<repository-url>](https://github.com/rchrdtrrs/QUIZ1_DATASTALGO.git)
 Navigate to the project directory:
 
 Bash
 
-cd <project-folder-name>
+cd <QUIZ1_DATASTALGO>
 Install dependencies (requires Node.js and npm):
 
 Bash
