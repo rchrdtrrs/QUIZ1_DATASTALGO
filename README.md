@@ -1,111 +1,37 @@
-🛍️ CONCEIT E-Commerce Web Rehaul: Project Overview
-This project is the development of a professional, modern, and user-friendly e-commerce website for CONCEIT, a Filipino streetwear brand. The primary goal is to migrate the brand's online presence from reliance on social media platforms and third-party marketplaces to a dedicated, scalable React application that perfectly embodies its minimalist, high-quality, and intentional design philosophy.
-
-Startup Background: CONCEIT
-Identity: CONCEIT is a Filipino streetwear brand founded in 2020. The brand focuses on redefining 'conceit' into a statement of unapologetic self-love and inner confidence.
-
-Aesthetic: The brand is known for a minimalist, high-quality, and emotional aesthetic, creating clothing for expressing yourself, not impressing others.
-
-Location: The brand is based in Bridgetowne Blvd, Quezon City, Metro Manila. Notably, CONCEIT recently expanded its physical presence with a concept shop at Spatio in Opus Mall, Bridgetowne Destination Estate, which further solidifies the need for a premium, dedicated online channel.
-
-Client Reference:
-
-Facebook: https://www.facebook.com/conceitco
-
-Instagram: https://www.instagram.com/conceitofficial
+🛍️ CONCEIT E-Commerce Web Rehaul: Final Fullstack Documentation
+🏷️ Brand Identity & Startup Background
+The CONCEIT E-Commerce Web Rehaul represents a strategic digital transformation for a premier Filipino streetwear brand. Founded in 2020 and based in Bridgetowne Blvd, Quezon City, Metro Manila, CONCEIT has built a reputation for redefining the traditional concept of "conceit" into a powerful statement of unapologetic self-love and inner confidence. The brand is recognized for its minimalist, high-quality, and emotional aesthetic, creating clothing meant for expressing one’s true self rather than simply impressing others. With its recent physical expansion into Spatio at Opus Mall, the brand’s need for a dedicated, premium online channel has become paramount. This project migrates the brand's presence from fragmented social media interactions and third-party marketplaces to a scalable, fullstack application that perfectly embodies its "Quiet Confidence" design philosophy through a curated khaki and dark brown color palette and sophisticated typography.
 
 🎨 Rationale for Website Rehaul
-A custom web application is crucial to move CONCEIT beyond its current limitations and establish a stable, performant, and brand-aligned platform:
+A custom web application is crucial to move CONCEIT beyond current platform limitations and establish a stable, performant foundation. By utilizing a custom React frontend, the brand gains a controlled environment to showcase its specific aesthetic, ensuring a seamless and premium feel that third-party apps cannot replicate. This rehaul eliminates the fragmented user journey by delivering a fast, secure, and branded Cart-to-Checkout experience, allowing the brand full control over user data and the conversion funnel. Furthermore, implementing clear, component-based routing ensures that customers can navigate categorized listings (Shirts, Pants, Others) with ease, while the React framework provides the scalability needed for future features like advanced filtering and user account management.
 
-Brand Alignment & Premium Feel: A custom React site offers a controlled environment to showcase the brand's minimalist aesthetic, utilizing the specific color palette (khaki, dark brown) and typography (Impact/Quicksand) designed to convey "Quiet Confidence" and intentional design.
+💻 Technical Architecture & Backend Integration (Quiz 2)
+The technical foundation of this project is a robust integration between a React frontend and a Django REST Framework (DRF) backend, satisfying all technical requirements for Quiz 2. The backend is secured through environment variables managed via a .env configuration to protect the SECRET_KEY and manage system states. To ensure secure data exchange, the system implements a strict Cross-Origin Resource Sharing (CORS) policy using CORS_ALLOWED_ORIGINS to strictly allow only the React frontend origins (http://localhost:3000), explicitly avoiding the insecure "allow all" setting.
 
-Streamlined E-commerce Flow and Brand Control: The rehaul is necessary to eliminate the fragmented user journey that currently relies on social media platforms and third-party marketplaces (like Shopee and Lazada). The dedicated site will deliver a fast, secure, and branded Cart-to-Checkout experience, allowing the brand full control over user data and the conversion funnel.
+The API architecture provides three dedicated endpoints: an API Routes view that lists all available endpoints, a List View that returns all product objects from the database, and a Detail View that returns specific objects based on their unique ID. Data integrity is maintained through Django models, and data is transformed for the frontend via the ProductSerializer using DRF's ModelSerializer class. This ensures that the minimalist product data is delivered as clean, efficient JSON, allowing the React frontend to map and display items dynamically.
 
-Improved Usability and Navigation: Implementing clear, component-based routing and categorized listings (Shirts, Pants) ensures customers can easily find products and access detailed information.
-
-Scalability: The React framework provides a robust foundation for future growth, allowing for the integration of complex features like advanced filtering, user accounts, and dedicated backend services.
-
-💻 Technologies Used
-The core technologies driving this rehaul are:
-
-React: The core Frontend library used for building dynamic user interfaces.
-
-React Bootstrap: Utilized for responsive layouts, standard navigation components (Navbar, Card), and ensuring modern styling.
-
-React Router DOM: Essential for handling client-side routing between different screens and pages.
-
-JavaScript (ES6+): Provides the logic, interactivity, and data handling required (e.g., mapping product data).
-
-Custom CSS/Inline Styles: Employed for implementing the unique CONCEIT color palette and specific font styles.
-
-📂 Project Structure and Components
-The project architecture is organized for maintainability and scalability:
-
-src/components/Header.jsx: The main navigation bar, featuring the brand logo, Cart, User links, Social Media links (FB/IG), and product category dropdowns.
-
-src/components/Footer.jsx: The standard, planned site footer component.
-
-src/components/Product.jsx: A reusable component for displaying a single product card (image, name, and price).
-
-src/components/Rating.jsx: A planned component to display product ratings and review counts.
-
-src/screens/HomeScreen.jsx: The primary landing page, featuring the brand philosophy, team, a hero image, and Featured Essentials products.
-
-src/screens/ClothesScreen.jsx: The main product listing page, used to display items across the Pants and Others categories.
-
-src/products.js: The central data source containing the array of all product objects (Shirts, Pants, etc.) for easy management.
-
-src/App.js: The main file responsible for handling the primary routing logic of the application.
-
-🛣️ Project Routes and Screens
-The application defines the following primary user routes:
-
-/ (HomeScreen): The landing page that introduces the CONCEIT brand narrative, philosophy, team, and showcases featured products.
-
-/cart (CartScreen): The shopping cart page for viewing, managing, and preparing items before checkout.
-
-/user (UserProfileScreen): The dedicated access page for user login, registration, and profile management.
-
-/Shirts (ClothesScreen): The product category page displaying all available shirt items (Cropped, Polo, Slim Fit).
-
-/Pants (ClothesScreen): The product category page displaying all available trousers and bottoms.
-
-/others (ClothesScreen): The product category page displaying miscellaneous items or accessories.
-
-/product/:id (ProductDetailScreen): A planned future feature to display a single product with full description, images, and reviews.
-
-✅ Key Features
-Brand-Specific Styling: Custom styles that perfectly reflect the CONCEIT's dark accent and khaki/cream palette.
-
-Categorized Navigation: Clear separation of products into Shirts, Pants, and Others via the Header dropdown menu.
-
-External Integration: Direct links to Facebook and Instagram included in the navigation for seamless community engagement.
-
-Reusable UI: Efficient use of the Product.jsx component across both the home page and listing pages.
-
-Data Separation: All product data is cleanly managed in a standalone products.js file.
+📂 Frontend Project Structure & Components
+The project architecture is organized for long-term maintainability. The frontend utilizes React Bootstrap for responsive layouts and React Router DOM for client-side navigation. Key components include Header.jsx, which features the brand logo and categorized dropdowns; Product.jsx, a reusable card for displaying item details; and HomeScreen.jsx, which serves as the primary landing page showcasing the brand philosophy and featured essentials. All product data is cleanly separated into a standalone data source before being migrated to the Django database, ensuring that the frontend UI remains decoupled from the raw data logic.
 
 🚀 Installation and Running Locally
-To set up and run the CONCEIT E-Commerce Web Rehaul locally:
+1. Backend Setup (Django)
+Navigate to Directory: Open your terminal and enter cd backend.
 
-Clone the repository:
+Environment Configuration: Create a .env file in the backend root and add your SECRET_KEY=your_key_here and DEBUG=True.
 
-Bash
+Install Dependencies: Run the command pip install -r requirements.txt.
 
-git clone [<repository-url>](https://github.com/rchrdtrrs/QUIZ1_DATASTALGO.git)
-Navigate to the project directory:
+Database Migrations: Prepare the database by running python manage.py makemigrations followed by python manage.py migrate.
 
-Bash
+Create Admin: Run python manage.py createsuperuser to access the product management dashboard.
 
-cd <QUIZ1_DATASTALGO>
-Install dependencies (requires Node.js and npm):
+Start Server: Launch the API with python manage.py runserver.
 
-Bash
+2. Frontend Setup (React)
+Navigate to Directory: Enter cd frontend.
 
-npm install
-Start the development server:
+Install Packages: Run npm install to download all necessary libraries.
 
-Bash
+Start Application: Launch the frontend with npm start.
 
-npm start
-View the application: Open http://localhost:3000 in your web browser.
+View Project: The application will be accessible at http://localhost:3000.
